@@ -1,8 +1,9 @@
-package org.iesvdm.proyecto_servidor.domain;
+package org.iesvdm.proyecto_servidor.Domain;
 
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -12,7 +13,7 @@ import java.util.Set;
 @Builder
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
-public class Category {
+public class Product {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -23,10 +24,25 @@ public class Category {
     private String name;
     @Column(length = 120)
     private String description;
+    @Column(length = 120)
+    private String imageUrl;
+    @Column(length = 120)
+    private String sku;
 
-    @OneToMany (mappedBy = "category")
+    @Column (nullable = false, precision = 10, scale = 3)
+    private BigDecimal price;
+
+    @Column
+    private BigDecimal cuantity;
+
+    @OneToMany (mappedBy = "product")
     @Builder.Default
     @ToString.Exclude
-    private Set<Product> products = new HashSet<>();
+    private Set<CartItem> cartItems = new HashSet<>();
+
+    @ManyToOne
+    private Category category;
+
+
 
 }

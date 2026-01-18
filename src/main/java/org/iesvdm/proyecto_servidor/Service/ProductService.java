@@ -5,12 +5,11 @@ import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import org.iesvdm.proyecto_servidor.Repository.CarItemRepository;
 import org.iesvdm.proyecto_servidor.Repository.ProductRepository;
-import org.iesvdm.proyecto_servidor.domain.Category;
-import org.iesvdm.proyecto_servidor.domain.Product;
+import org.iesvdm.proyecto_servidor.Domain.Category;
+import org.iesvdm.proyecto_servidor.Domain.Product;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.awt.color.ProfileDataException;
 import java.util.List;
 
 @Service

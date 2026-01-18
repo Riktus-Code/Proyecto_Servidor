@@ -1,4 +1,4 @@
-package org.iesvdm.proyecto_servidor.domain;
+package org.iesvdm.proyecto_servidor.Domain;
 
 import jakarta.persistence.*;
 import lombok.*;
@@ -21,16 +21,18 @@ public class CartItem {
 
     @Column
     private BigDecimal quantity;
-    @Column
+    @Column (nullable = false)
     private LocalDateTime createDate;
-    @Column
+    @Column (nullable = false)
     private LocalDateTime modifiedDate;
 
 
     @ManyToOne
+    @JoinColumn(name = "user_id",nullable = false)
     private User user;
 
     @ManyToOne
+    @JoinColumn(name = "product_id",nullable = false)
     private Product product;
 
 }

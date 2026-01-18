@@ -1,7 +1,7 @@
 package org.iesvdm.proyecto_servidor.Repository;
 
-import org.iesvdm.proyecto_servidor.domain.Category;
-import org.iesvdm.proyecto_servidor.domain.Product;
+import org.iesvdm.proyecto_servidor.Domain.Category;
+import org.iesvdm.proyecto_servidor.Domain.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

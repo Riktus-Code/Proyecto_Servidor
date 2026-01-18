@@ -1,9 +1,8 @@
-package org.iesvdm.proyecto_servidor.domain;
+package org.iesvdm.proyecto_servidor.Domain;
 
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -13,7 +12,7 @@ import java.util.Set;
 @Builder
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
-public class User {
+public class Category {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,21 +20,13 @@ public class User {
     private Long id;
 
     @Column(length = 120)
-    private String email;
+    private String name;
     @Column(length = 120)
-    private String username;
-    @Column(length = 120)
-    private String confirmPassword;
+    private String description;
 
-    @Column
-    private LocalDate birthDate;
-
-    @OneToMany(mappedBy = "user")
+    @OneToMany (mappedBy = "category")
     @Builder.Default
     @ToString.Exclude
-    private Set<CartItem> carItems = new HashSet<>();
-
-
-
+    private Set<Product> products = new HashSet<>();
 
 }
