@@ -1,5 +1,7 @@
 package org.iesvdm.proyecto_servidor.Domain;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -29,10 +31,12 @@ public class CartItem {
 
     @ManyToOne
     @JoinColumn(name = "user_id",nullable = false)
+    @JsonIgnore
     private User user;
 
     @ManyToOne
     @JoinColumn(name = "product_id",nullable = false)
+    @JsonIgnore
     private Product product;
 
 }

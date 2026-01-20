@@ -21,7 +21,7 @@ public class CartItemService {
     @Autowired
     private ProductRepository productRepository;
 
-    public CartItem save(CartItem cartItem) {
+    public CartItem savetotal(CartItem cartItem) {
         return carItemRepository.save(cartItem);
     }
 
@@ -40,15 +40,17 @@ public class CartItemService {
     public CartDTO addToCart(Long userId,Long productId, BigDecimal quantity ) {
         CartItem cartItemExisting = carItemRepository.findByUserIdAndProductId(userId, productId);
 
-        cartItemExisting.setUser(User.builder().id(userId).build());
-        cartItemExisting.setProduct(Product.builder().id(productId).build());
-        cartItemExisting.setQuantity(cartItemExisting.getQuantity() != null ? cartItemExisting.getQuantity().add(quantity): BigDecimal.ONE);
-        if(cartItemExisting.getCreateDate() == null) {
+        if (cartItemExisting == null) {
+            cartItemExisting = new CartItem();
+            cartItemExisting.setUser(User.builder().id(userId).build());
+            cartItemExisting.setProduct(Product.builder().id(productId).build());
+            cartItemExisting.setQuantity(quantity);
             cartItemExisting.setCreateDate(LocalDateTime.now());
-
+        } else {
+            cartItemExisting.setQuantity(cartItemExisting.getQuantity().add(quantity));
         }
-        cartItemExisting.setModifiedDate(LocalDateTime.now());
 
+        cartItemExisting.setModifiedDate(LocalDateTime.now());
         carItemRepository.save(cartItemExisting);
 
         return getCartByUser(userId);
@@ -56,7 +58,7 @@ public class CartItemService {
     }
 
     public CartDTO getCartByUser(Long userId) {
-        //devolvemos el carrito con el total
+        //devolvemos el carrito co  n el total
         List<CartItem> items = carItemRepository.findByUserId(userId);
 
         BigDecimal total = BigDecimal.ZERO;
@@ -69,6 +71,6 @@ public class CartItemService {
     }
     //creamos un carrito vacio asociado a un user
     public CartDTO createCart(Long userId) {
-        return getCartByUser(userId);
+        return new CartDTO();
     }
 }

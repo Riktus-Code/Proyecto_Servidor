@@ -16,11 +16,11 @@ public interface CarItemRepository extends JpaRepository<CartItem, Long> {
     @Query(value = "DELETE FROM cart_item WHERE product_id = :productId", nativeQuery = true)
     void deleteByProductId(@Param("productId") Long productId);
     //creamos la query para buscar el carro por idUser e idProduct
-    @Modifying(clearAutomatically = true)
+
     @Query(value = "SELECT * FROM cart_item WHERE user_id = :userId AND product_id = :productId", nativeQuery = true)
     CartItem findByUserIdAndProductId(@Param("userId") Long userId, @Param("productId") Long productId);
 
-    @Modifying
+
     @Query(value = "SELECT * FROM cart_item WHERE user_id = :userId", nativeQuery = true)
     List<CartItem> findByUserId(@Param("userId") Long userId);
 

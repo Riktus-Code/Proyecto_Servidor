@@ -1,5 +1,6 @@
 package org.iesvdm.proyecto_servidor.Domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -38,6 +39,7 @@ public class Product {
     @OneToMany (mappedBy = "product")
     @Builder.Default
     @ToString.Exclude
+    @JsonIgnore
     private Set<CartItem> cartItems = new HashSet<>();
 
     @ManyToOne

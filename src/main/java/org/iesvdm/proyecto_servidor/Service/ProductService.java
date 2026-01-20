@@ -18,7 +18,7 @@ public class ProductService {
     private ProductRepository productRepository;
     @Autowired
     private CarItemRepository carItemRepository;
-    @Autowired private EntityManager entityManager;
+
 
     public Product save(Product product) {
         return productRepository.save(product);
